@@ -1,10 +1,14 @@
 # Changelog
 
+## 1.3.7 · 2026-12-10
+
+Sole-proprietor invoice issuers are now checked by their NTA-published name, trade name or popular/previous name. With `invoice_date`, an issuer name that was correct on that date passes (`name_on_invoice_date`). Company checks recognise a former registered name or address (`name_is_previous_name`, `address_is_previous_address`, manual review). `invoice-registrations/verify` takes `include_history`. Paid endpoints also accept an account API key; the 402 body says how (`api_key_alternative`).
+
 ## 1.3.6 · 2026-11-18
 
 An English issuer name that conflicts with the company's official English name, or matches only its website, goes to manual review even when the supplier master number agrees. A sound-alike or word-break variant is verified only with the caller's supplier master number; the printed address on the same invoice no longer confirms it. Nippon and Nihon are the same word. Use the supplier `decision` field when routing registry pre-checks.
 
-## 1.3.6 — 2026-11
+## 1.3.7 — 2026-11
 
 - **English input everywhere.** Company verify, report, supplier resolve and regulated-entity verify accept the
   registered English name (NTA, EDINET, GLEIF) or the romanized registered name as well as the Japanese one
